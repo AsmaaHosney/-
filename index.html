@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>صدقة جارية | الأستاذ أحمد عطية</title>
+    <style>
+        :root {
+            --primary: #1b381d;
+            --primary-light: #f3f7f3;
+            --accent: #c49a45;
+            --text-main: #222222;
+            --text-muted: #555555;
+            --bg: #faf7f2;
+            --card-bg: #ffffff;
+            --shadow-sm: 0 2px 10px rgba(0,0,0,0.03);
+            --shadow-md: 0 10px 30px rgba(0,0,0,0.06);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text-main);
+            line-height: 1.8;
+            padding-bottom: 40px;
+        }
+
+        /* تعديل الهيدر ليقبل الصورة الحقيقية */
+        header {
+            background: linear-gradient(135deg, var(--primary) 0%, #0d1f0e) 100%;
+            color: white;
+            text-align: center;
+            padding: 24px 20px 18px;
+            border-bottom-left-radius: 24px;
+            border-bottom-right-radius: 24px;
+            box-shadow: var(--shadow-md);
+            position: relative;
+        }
+
+        .profile-area {
+            position: relative;
+            display: inline-block;
+            margin-bottom: 15px;
+        }
+
+        /* لتثبيت مقاس الصورة الحقيقية وظهورها بشكل بروفيشنال دائري */
+        .teacher-image {
+            width: 120px;
+            height: 60px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--accent);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            background-color: rgba(255,255,255,0.1);
+        }
+
+        header h1 {
+            font-size: 26px;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 6px;
+        }
+
+        header .sub-title {
+            font-size: 14px;
+            color: var(--accent);
+            font-weight: 600;
+            margin-bottom: 15px;
+            letter-spacing: 1px;
+        }
+
+        header p.dua-header {
+            font-size: 15px;
+            max-width: 600px;
+            margin: 0 auto;
+            opacity: 0.9;
+            line-height: 1.7;
+        }
+
+        /* تعديل الـ Nav ليكون متجاوب تماماً ولا ينكسر على الموبايل */
+        .nav-container {
+            max-width: 800px;
+            margin: -25px auto 30px auto;
+            padding: 0 15px;
+        }
+
+        .tabs {
+            display: flex;
+            background: var(--card-bg);
+            padding: 6px;
+            border-radius: 30px;
+            box-shadow: var(--shadow-md);
+            overflow-x: auto;
+            white-space: nowrap;
+            -webkit-overflow-scrolling: touch;
+            gap: 4px;
+        }
+
+        /* إخفاء شريط التمرير للـ Tabs مع بقاء القدرة على السحب في الموبايل */
+        .tabs::-webkit-scrollbar {
+            display: none;
+        }
+        .tabs {
+            -ms-overflow-style: none;  
+            scrollbar-width: none;  
+        }
+
+        .tab-btn {
+            flex: 1;
+            min-width: 100px;
+            padding: 12px 15px;
+            border: none;
+            background: none;
+            font-weight: 600;
+            font-size: 14px;
+            color: var(--text-muted);
+            cursor: pointer;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .tab-btn.active {
+            background-color: var(--primary);
+            color: white;
+            box-shadow: 0 4px 12px rgba(27, 56, 29, 0.2);
+        }
+
+        /* حاوي المحتوى الرئيسي */
+        .main-content {
+            max-width: 760px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        .page-intro {
+            background: linear-gradient(135deg, rgba(196, 154, 69, 0.16), rgba(27, 56, 29, 0.06));
+            border: 1px solid rgba(27, 56, 29, 0.08);
+            border-right: 4px solid var(--accent);
+            border-radius: 16px;
+            padding: 18px 20px;
+            margin: 0 0 20px;
+        }
+
+        .page-intro .pill {
+            display: inline-block;
+            background: var(--primary);
+            color: white;
+            padding: 6px 12px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .page-intro p {
+            font-size: 15px;
+            color: var(--text-muted);
+            line-height: 1.8;
+        }
+
+        .quran-card {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            background: linear-gradient(135deg, #fffdf7, #f4efe2);
+            border: 1px solid rgba(196, 154, 69, 0.25);
+            border-radius: 18px;
+            padding: 16px;
+            margin: 0 0 18px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .quran-icon {
+            width: 54px;
+            height: 54px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), #2f5a35);
+            display: grid;
+            place-items: center;
+            color: white;
+            font-size: 24px;
+            flex-shrink: 0;
+        }
+
+        .quran-card h3 {
+            font-size: 16px;
+            color: var(--primary);
+            margin-bottom: 4px;
+        }
+
+        .quran-card p {
+            font-size: 14px;
+            color: var(--text-muted);
+            line-height: 1.7;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin: 24px 0 12px;
+        }
+
+        .section-content {
+            display: none;
+        }
+
+        .section-content.active {
+            display: block;
+            animation: slideUp 0.4s ease;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .section-title {
+            font-size: 18px;
+            color: var(--primary);
+            padding-right: 10px;
+            border-right: 4px solid var(--accent);
+            font-weight: 700;
+            margin: 0;
+        }
+
+        .section-badge {
+            font-size: 12px;
+            color: var(--text-muted);
+            background: var(--primary-light);
+            padding: 6px 10px;
+            border-radius: 999px;
+            white-space: nowrap;
+        }
+
+        /* الكروت الاحترافية */
+        .card {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 24px;
+            margin-bottom: 16px;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid rgba(0,0,0,0.01);
+            transition: all 0.2s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .zekr-text {
+            font-size: 19px;
+            font-weight: 600;
+            color: #111111;
+            text-align: center;
+            line-height: 1.8;
+            margin-bottom: 12px;
+        }
+
+        .zekr-hint {
+            font-size: 13px;
+            color: var(--text-muted);
+            text-align: center;
+            background: var(--primary-light);
+            padding: 6px 14px;
+            border-radius: 8px;
+            display: table;
+            margin: 0 auto 16px auto;
+        }
+        
+
+        .card-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 15px;
+            border-top: 1px dashed #eee;
+            padding-top: 15px;
+        }
+
+        .counter-badge {
+            font-size: 13px;
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        .action-btn {
+            background-color: var(--primary-light);
+            color: var(--primary);
+            border: 1px solid rgba(27, 56, 29, 0.15);
+            padding: 10px 26px;
+            font-size: 15px;
+            font-weight: 700;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            min-width: 90px;
+        }
+
+        .action-btn:active {
+            transform: scale(0.95);
+        }
+
+        .action-btn.done {
+            background-color: #e6f4ea;
+            color: #137333;
+            border-color: #c3e6cb;
+        }
+
+        /* كروت الأدعية وفضل الأعمال الخيرية */
+        .dua-card {
+            border-right: 4px solid var(--accent);
+            border-radius: 12px 16px 16px 12px;
+        }
+        
+        .dua-card .zekr-text {
+            text-align: right;
+            font-size: 18px;
+            font-weight: 500;
+            color: #222;
+        }
+        /* إذا كان النافبار ثابت (fixed)، فإنه سيغطي المحتوى تحته، لذلك نرفع المحتوى أو نضيف هامش علوي له */
+.navbar {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  height: 60px; /* فرضاً أن طول النافبار 60 بكسل */
+  z-index: 1000;
+}
+
+/* الحل لمنع النافبار من تغطية الزر أو المحتوى: إضافة margin-top يساوي أو أكبر من طول النافبار */
+.main-content {
+  margin-top: 80px; /* هذه ستقوم بإزاحة المحتوى لأسفل وبالتالي يظهر الزر تماماً ولا يغطيه النافبار */
+}
+
+/* تصميم الكارد للصورة */
+.image-card {
+  border: 1px solid #ccc;
+  border-radius: 22px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  width: min(280px, 80vw);
+  margin: 18px auto 24px;
+  overflow: hidden;
+  background-color: #fff;
+}
+
+.card-img {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: cover;
+  border-radius: 22px;
+}
+
+.card-body {
+  padding: 15px;
+  text-align: center;
+}
+
+.my-button {
+  padding: 10px 20px;
+  background-color: #007bff;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+        .reference-title {
+            font-size: 12px;
+            color: var(--accent);
+            font-weight: 700;
+            margin-bottom: 6px;
+            display: block;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 60px;
+            font-size: 13px;
+            color: var(--text-muted);
+            padding: 20px;
+            border-top: 1px solid #eee;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="profile-area">
+            <div class="teacher-image" style="display:none; background:#2a4d2c; position:relative;">
+                <svg viewBox="0 0 24 24" style="width:50px; fill:#fff; position:absolute; top:50%; left:50%; transform:translate(-50%, -50%);"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5-4-8-4z"/></svg>
+            </div>
+        </div>
+              <div class="sub-title">صَدَقَةٌ جَارِيَةٌ وَعِلْمٌ يُنْتَفَعُ بِهِ</div>
+        <h1>معلمنا الأستاذ أحمد عطية</h1>
+
+        <p class="dua-header">اللهم اغفر له وارحمه، وعافه واعفُ عنه، واجعل كل حرف علّمه لنا شفيعاً ونوراً له في قبره، واغفر لجميع أموات المسلمين.</p>
+    </header>
+
+    <div class="image-card">
+        <img src="WhatsApp Image 2026-07-10 at 7.19.11 PM.jpeg" alt="الصورة" class="card-img">
+    </div>
+
+    <div class="nav-container" style="margin-top: 30px;">
+        <div class="tabs">
+            <button class="tab-btn active" onclick="switchTab('prophetic-duas', event)">أدعية نبوية</button>
+            <button class="tab-btn" onclick="switchTab('general-duas', event)">أدعية الميت</button>
+            <button class="tab-btn" onclick="switchTab('morning-evening', event)">الصباح والمساء</button>
+            <button class="tab-btn" onclick="switchTab('tasbeeh', event)">التسابيح</button>
+            <button class="tab-btn" onclick="switchTab('benefits', event)">ما يصل للميت</button>
+        </div>
+    </div>
+
+    <div class="main-content">
+      
+
+        <div class="quran-card">
+            <div class="quran-icon">📖</div>
+            <div>
+                <h3>المصحف والقرآن الكريم</h3>
+                <p>اقرأ آيات الرحمة والذكر، فإنّ القرآن من أعظم ما يبقى للميت ويصل ثوابه، كما أن تلاوته من أحب الأعمال إلى الله.</p>
+                <p style="margin-top: 10px; color: var(--primary); font-weight: 700;">المعوذتان:</p>
+                <p style="margin-top: 6px; font-size: 15px; line-height: 1.9; color: #111;">«قل أعوذ برب الفلق»<br>«قل أعوذ برب الناس»</p>
+            </div>
+        </div>
+
+        <!-- أدعية نبوية مأثورة -->
+        <div id="prophetic-duas" class="section-content active">
+            <div class="section-header">
+                <h2 class="section-title">أدعية مأثورة عن رسول الله ﷺ</h2>
+                <span class="section-badge">أدعية مختارة</span>
+            </div>
+            
+            <div class="card dua-card">
+                <div class="zekr-text">«اللَّهُمَّ، اغْفِرْ له وَارْحَمْهُ، وَاعْفُ عنْه وَعَافِهِ، وَأَكْرِمْ نُزُلَهُ، وَوَسِّعْ مُدْخَلَهُ، وَاغْسِلْهُ بمَاءٍ وَثَلْجٍ وَبَرَدٍ، وَنَقِّهِ مِنَ الخَطَايَا كما يُنَقَّى الثَّوْبُ الأبْيَضُ مِنَ الدَّنَسِ، وَأَبْدِلْهُ دَارًا خَيْرًا مِن دَارِهِ، وَأَهْلًا خَيْرًا مِن أَهْلِهِ، وَزَوْجًا خَيْرًا مِن زَوْجِهِ، وَقِهِ فِتْنَةَ القَبْرِ وَعَذَابَ النَّارِ».</div>
+            </div>
+
+            <div class="card dua-card">
+                <div class="zekr-text">«اللَّهمَّ اغْفِرْ لحيِّنا وميِّتِنا وشاهدنا وغائِبنا وصَغيرنا وَكبيرنا وذَكرِنا وأُنثانا اللَّهمَّ مَنْ أحييتَه مِنَّا فأحيِه علَى الإسلامِ ومن تَوَفَّيتَه مِنَّا فتَوفَّهُ علَى الإيمانِ اللَّهمَّ لا تحرمنا أجرَه ولا تُضلَّنا بعدَه».</div>
+            </div>
+
+            <div class="card dua-card">
+                <span class="reference-title">توجيه نبوي شريف عند الدفن</span>
+                <div class="zekr-text">«استغفِروا لأخيكُم ، وسَلوا لَهُ التَّثبيتَ ، فإنَّهُ الآنَ يُسأَلُ».</div>
+            </div>
+
+            <div class="card dua-card">
+                <div class="zekr-text">«اللَّهمَّ إنَّ أحمد عطية في ذِمَّتِك وحبلِ جِوارِك فَقِهِ من فتنةِ القبرِ وعذابِ النَّارِ وأنتَ أهلُ الوفاءِ والحقِّ فاغفر لَه وارحمهُ إنَّكَ أنتَ الغفورُ الرَّحيمُ».</div>
+            </div>
+
+            <div class="card dua-card">
+                <div class="zekr-text">«اللهم أنت ربها، وأنت خلقتها، وأنت هديتها للإسلام، وأنت قبضت روحها، وأنت أعلم بسرها وعلانيتها، جئنا شفعاء فاغفر له».</div>
+            </div>
+            <div class="card dua-card">
+                <div class="zekr-text">«اللهم اجعل هذا العلم نافعاً، وبارك لنا فيه، ووفقنا لعملٍ صالحٍ يرضيك عنه».</div>
+            </div>
+            <div class="card dua-card">
+                <div class="zekr-text">«اللهم اغفر لنا وللمسلمين، وأدخلنا الجنة برحمتك، واغفر للمتوفين من أهل الإيمان».</div>
+            </div>
+            <div class="card dua-card">
+                <div class="zekr-text">«اللهم اجعلنا من الذين إذا أصابهم خير شكروا، وإذا أصابهم بلاء صبروا».</div>
+            </div>
+        </div>
+
+        <!-- أدعية عامة وجامعة للمتوفى -->
+        <div id="general-duas" class="section-content">
+            <div class="section-header">
+                <h2 class="section-title">أدعية بالرحمة والمغفرة والخير</h2>
+                <span class="section-badge">للميت وأهله</span>
+            </div>
+            
+            <div class="card dua-card"><div class="zekr-text">اللهمّ أبدله داراً خيراً من داره، وأهلاً خيراً من أهله، وأدخله الجنّة، وأعذه من عذاب القبر، ومن عذاب النّار.</div></div>
+            <div class="card dua-card"><div class="zekr-text">اللهمّ عامله بما أنت أهله، ولا تعامله بما هو أهله.</div></div>
+            <div class="card dua-card"><div class="zekr-text">اللهمّ اجزه عن الإحسان إحساناً، وعن الإساءة عفواً وغفراناً.</div></div>
+            <div class="card dua-card"><div class="zekr-text">اللهمّ إن كان محسناً فزد من حسناته، وإن كان مسيئاً فتجاوز عن سيّئاته.</div></div>
+            <div class="card dua-card"><div class="zekr-text">اللهمّ أدخله الجنّة من غير مناقشة حساب، ولا سابقة عذاب.</div></div>
+            <div class="card dua-card"><div class="zekr-text">اللهمّ آنسه في وحدته، وفي وحشته، وفي غربته.</div></div>
+            <div class="card dua-card"><div class="zekr-text">اللهمّ أنزله منزلاً مباركاً، وأنت خير المنزلين.</div></div>
+            <div class="card dua-card"><div class="zekr-text">اللهمّ أنزله منازل الصدّيقين، والشّهداء، والصّالحين، وحسُن أولئك رفيقاً.</div></div>
+            <div class="card dua-card"><div class="zekr-text">اللهمّ اجعل قبره روضةً من رياض الجنّة، ولا تجعله حفرةً من حفر النّار.</div></div>
+            <div class="card dua-card"><div class="zekr-text">اللهمّ افسح له في قبره مدّ بصره، وافرش قبره من فراش الجنّة.</div></div>
+            <div class="card dua-card"><div class="zekr-text">اللهمّ أعذه من عذاب القبر، وجفافِ الأرض عن جنبيها.</div></div>
+            <div class="card dua-card"><div class="zekr-text">اللهمّ املأ قبره بالرّضا، والنّور, والفسحة، والسّرور.</div></div>
+            <div class="card dua-card"><div class="zekr-text">اللهمّ إنّه عبدك وابن عبدك، خرج من الدّنيا، وسعتها، ومحبوبها، وأحبّائه فيها، إلى ظلمة القبر، وما هو لاقيه.</div></div>
+            <div class="card dua-card"><div class="zekr-text">اللهمّ إنّه كان يشهد أنّك لا إله إلّا أنت، وأنّ محمّداً عبدك ورسولك، وأنت أعلم به.</div></div>
+            <div class="card dua-card"><div class="zekr-text">اللهمّ إنّا نتوسّل بك إليك، ونقسم بك عليك أن ترحمه ولا تعذّبه، وأن تثبّته عند السّؤال.</div></div>
+            <div class="card dua-card"><div class="zekr-text">اللهمّ إنّه نَزَل بك وأنت خير منزولٍ به، وأصبح فقيراً إلى رحمتك، وأنت غنيٌّ عن عذابه.</div></div>
+            <div class="card dua-card"><div class="zekr-text">اللهمّ آته برحمتك ورضاك، وقهِ فتنة القبر وعذابه، وآته برحمتك الأمن من عذابك حتّى تبعثه إلى جنّتك يا أرحم الرّاحمين.</div></div>
+            <div class="card dua-card"><div class="zekr-text">اللهمّ انقله من مواطن الدّود، وضيق اللّحود، إلى جنّات الخلود.</div></div>
+            <div class="card dua-card"><div class="zekr-text">اللهمّ احشره مع المتّقين إلى الرّحمن وفداً.</div></div>
+            <div class="card dua-card"><div class="zekr-text">اللهمّ احشره مع أصحاب اليمين، واجعل تحيّته سلامٌ لك من أصحاب اليمين.</div></div>
+            <div class="card dua-card"><div class="zekr-text">اللهمّ بشّره بقولك "كلوا واشربوا هنيئاً بما أسلفتم في الأيّام الخالية".</div></div>
+            <div class="card dua-card"><div class="zekr-text">اللهمّ اجعله من الّذين سعدوا في الجنّة، خالدين فيها ما دامت السّماوات والأرض.</div></div>
+            <div class="card dua-card"><div class="zekr-text">اللهمّ لا نزكّيه عليك، ولكنّا نحسبه أنّه آمن وعمل صالحاً، فاجعل له جنّتين ذواتي أفنان.</div></div>
+            <div class="card dua-card"><div class="zekr-text">اللهمّ شفّع فيه نبيّنا ومصطفاك، واحشره تحت لوائه، واسقه من يده الشّريفة شربةً هنيئةً لا يظمأ بعدها أبداً.</div></div>
+            <div class="card dua-card"><div class="zekr-text">اللهمّ إنّه صبر على البلاء فلم يجزع، فامنحه درجة الصّابرين الذين يوفّون أجورهم بغير حساب.</div></div>
+            <div class="card dua-card"><div class="zekr-text">اللهمّ إنّه كان مُصلّ لك، فثبّته على الصّراط يوم تزلّ الأقدام.</div></div>
+            <div class="card dua-card"><div class="zekr-text">اللهمّ إنّه كان صائماً لك، فأدخله الجنّة من باب الريّان.</div></div>
+            <div class="card dua-card"><div class="zekr-text">اللهمّ إنّه كان لكتابك تالياً وسامعاً، فشفّع فيه القرآن، وارحمه من النّيران، واجعله يا رحمن يرتقي في الجنّة إلى آخر آية قرأها أو سمعها.</div></div>
+            <div class="card dua-card"><div class="zekr-text">اللهمّ ارحمنا إذا أتانا اليقين، وعرق منّا الجبين، وكثر الأنين والحنين والمساق إليك يا ربنا يومئذٍ المساق.</div></div>
+            <div class="card dua-card"><div class="zekr-text">اللهمّ لا تحرمنا أجره، ولا تفتنّا بعده، واغفر لنا وله، واجمعنا معه في جنّات النّعيم يا ربّ العالمين.</div></div>
+            <div class="card dua-card"><div class="zekr-text">اللهمّ اجعله من أهلِ الصّبر والرضا، وامْنَحْهُ من رحمتك ما يَسُرُّهُ ويُبهجه.</div></div>
+            <div class="card dua-card"><div class="zekr-text">اللهمّ أبدلهُ داراً أوسعَ من داره، وأهلاً أكرمَ من أهله، وقلباً أطمأنّ إليه.</div></div>
+            <div class="card dua-card"><div class="zekr-text">اللهمّ لا تَجْعَلْ قبرهُ آخرَ عهدٍ من الدنيا، بل اجعلْهُ بدايةَ نورٍ وراحةٍ وكرامة.</div></div>
+            <div class="card dua-card"><div class="zekr-text">اللهمّ بارك له في ما تبقّى من عمره، واجعل آخر كلامه خيراً، وأول يومه في الجنة سعادةً.</div></div>
+            <div class="card dua-card"><div class="zekr-text">اللهمّ اجعل قبره مَسْلَكاً للنّور، ومَصِيرًا للرحمة، ومَسْكناً للسكينة والرضوان.</div></div>
+        </div>
+
+        <!-- أذكار الصباح والمساء الأساسية -->
+        <div id="morning-evening" class="section-content">
+            <div class="section-header">
+                <h2 class="section-title">أذكار الصباح والمساء اليومية</h2>
+                <span class="section-badge">أذكار عملية</span>
+            </div>
+            <div class="card">
+                <div class="zekr-text">أَصْبَحْنَا وَأَصْبَحَ (أمْسَيْنَا وَأَمْسَى) الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ.</div>
+                <div class="card-meta">
+                    <span class="counter-badge">التكرار: 1</span>
+                    <button class="action-btn" onclick="count(this, 1)">1</button>
+                </div>
+            </div>
+            <div class="card">
+                <div class="zekr-text">بِسْمِ اللَّهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ.</div>
+                <div class="card-meta">
+                    <span class="counter-badge">التكرار: 3</span>
+                    <button class="action-btn" onclick="count(this, 3)">3</button>
+                </div>
+            </div>
+            <div class="card">
+                <div class="zekr-text">أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ.</div>
+                <div class="card-meta">
+                    <span class="counter-badge">التكرار: 3</span>
+                    <button class="action-btn" onclick="count(this, 3)">3</button>
+                </div>
+            </div>
+            <div class="card">
+                <div class="zekr-text">اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَهَ إِلَّا أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ...</div>
+                <div class="card-meta">
+                    <span class="counter-badge">التكرار: 1</span>
+                    <button class="action-btn" onclick="count(this, 1)">1</button>
+                </div>
+            </div>
+            <div class="card">
+                <div class="zekr-text">مَا أَصْبَحَ بِي مِنْ نِعْمَةٍ أَوْ بِأَحَدٍ مِنْ خَلْقِكَ فَمِنْكَ وَحْدَكَ لَا شَرِيكَ لَكَ، فَلَكَ الْحَمْدُ وَلَكَ الشُّكْرُ.</div>
+                <div class="card-meta">
+                    <span class="counter-badge">التكرار: 1</span>
+                    <button class="action-btn" onclick="count(this, 1)">1</button>
+                </div>
+            </div>
+            <div class="card">
+                <div class="zekr-text">حَسْبِيَ اللَّهُ لَا إِلَهَ إِلَّا هُوَ عَلَيْهِ تَوَكَّلْتُ وَهُوَ رَبُّ الْعَرْشِ الْعَظِيمِ.</div>
+                <div class="card-meta">
+                    <span class="counter-badge">التكرار: 7</span>
+                    <button class="action-btn" onclick="count(this, 7)">7</button>
+                </div>
+            </div>
+            <div class="card">
+                <div class="zekr-text">اللهم إني أسألك علماً نافعاً، ورزقاً طيباً، وعملاً متقبلاً.</div>
+                <div class="card-meta">
+                    <span class="counter-badge">التكرار: 1</span>
+                    <button class="action-btn" onclick="count(this, 1)">1</button>
+                </div>
+            </div>
+            <div class="card">
+                <div class="zekr-text">اللهم بك أصبحنا، وبك أمسينا، وبك نحيا، وبك نموت، وإليك النشور.</div>
+                <div class="card-meta">
+                    <span class="counter-badge">التكرار: 1</span>
+                    <button class="action-btn" onclick="count(this, 1)">1</button>
+                </div>
+            </div>
+            <div class="card">
+                <div class="zekr-text">اللهم إني أسألك العافية في الدنيا والآخرة، اللهم إني أسألك العفو والعافية في ديني ودنياي وأهلي ومالي.</div>
+                <div class="card-meta">
+                    <span class="counter-badge">التكرار: 1</span>
+                    <button class="action-btn" onclick="count(this, 1)">1</button>
+                </div>
+            </div>
+            <div class="card">
+                <div class="zekr-text">اللهم ما أصبح بي من نعمة أو بأحد من خلقك فمنك وحدك لا شريك لك، فلك الحمد ولك الشكر.</div>
+                <div class="card-meta">
+                    <span class="counter-badge">التكرار: 1</span>
+                    <button class="action-btn" onclick="count(this, 1)">1</button>
+                </div>
+            </div>
+            <div class="card">
+                <div class="zekr-text">اللهم ما أمسى بي من نعمة أو بأحد من خلقك فمنك وحدك لا شريك لك، فلك الحمد ولك الشكر.</div>
+                <div class="card-meta">
+                    <span class="counter-badge">التكرار: 1</span>
+                    <button class="action-btn" onclick="count(this, 1)">1</button>
+                </div>
+            </div>
+            <div class="card">
+                <div class="zekr-text">أصبحنا على فطرة الإسلام، وكلمة الإخلاص، ودين نبينا محمد ﷺ، وملة أبينا إبراهيم حنيفاً مسلماً وما كان من المشركين.</div>
+                <div class="card-meta">
+                    <span class="counter-badge">التكرار: 1</span>
+                    <button class="action-btn" onclick="count(this, 1)">1</button>
+                </div>
+            </div>
+            <div class="card">
+                <div class="zekr-text">أمسينا على فطرة الإسلام، وكلمة الإخلاص، ودين نبينا محمد ﷺ، وملة أبينا إبراهيم حنيفاً مسلماً وما كان من المشركين.</div>
+                <div class="card-meta">
+                    <span class="counter-badge">التكرار: 1</span>
+                    <button class="action-btn" onclick="count(this, 1)">1</button>
+                </div>
+            </div>
+            <div class="card">
+                <div class="zekr-text">اللهم إنّي أصبحتُ منك في نعمة وعافية وستر، فَأتمّ عليّ نعمتك وعافيتك وسترك في الدنيا والآخرة.</div>
+                <div class="card-meta">
+                    <span class="counter-badge">التكرار: 1</span>
+                    <button class="action-btn" onclick="count(this, 1)">1</button>
+                </div>
+            </div>
+            <div class="card">
+                <div class="zekr-text">اللهم إنّي أمسيتُ منك في نعمة وعافية وستر، فَأتمّ عليّ نعمتك وعافيتك وسترك في الدنيا والآخرة.</div>
+                <div class="card-meta">
+                    <span class="counter-badge">التكرار: 1</span>
+                    <button class="action-btn" onclick="count(this, 1)">1</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- العدادات والتسابيح -->
+        <div id="tasbeeh" class="section-content">
+            <div class="section-header">
+                <h2 class="section-title">التسابيح والأذكار المطلقة</h2>
+                <span class="section-badge">تسابيح متنوعة</span>
+            </div>
+            <div class="card">
+                <div class="zekr-text">سُبْحَانَ اللَّهِ وَبِحَمْدِهِ ، سُبْحَانَ اللَّهِ الْعَظِيمِ</div>
+                <div class="zekr-hint">خفيفتان على اللسان، ثقيلتان في الميزان</div>
+                <div class="card-meta">
+                    <span class="counter-badge">التكرار: 100</span>
+                    <button class="action-btn" onclick="count(this, 100)">100</button>
+                </div>
+            </div>
+            <div class="card">
+                <div class="zekr-text">أَسْتَغْفِرُ اللَّهَ الْعَظِيمَ وَأَتُوبُ إِلَيْهِ</div>
+                <div class="zekr-hint">يرفع درجة المتوفى في الجنة باستغفار أهله وطلابه له</div>
+                <div class="card-meta">
+                    <span class="counter-badge">التكرار: 100</span>
+                    <button class="action-btn" onclick="count(this, 100)">100</button>
+                </div>
+            </div>
+            <div class="card">
+                <div class="zekr-text">لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ</div>
+                <div class="card-meta">
+                    <span class="counter-badge">التكرار: 33</span>
+                    <button class="action-btn" onclick="count(this, 33)">33</button>
+                </div>
+            </div>
+            <div class="card">
+                <div class="zekr-text">سُبْحَانَ اللَّهِ وَالْحَمْدُ لِلَّهِ وَلَا إِلَهَ إِلَّا اللَّهُ وَاللَّهُ أَكْبَرُ</div>
+                <div class="zekr-hint">مزيج مختصر من الذكر العظيم</div>
+                <div class="card-meta">
+                    <span class="counter-badge">التكرار: 33</span>
+                    <button class="action-btn" onclick="count(this, 33)">33</button>
+                </div>
+            </div>
+            <div class="card">
+                <div class="zekr-text">اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ</div>
+                <div class="card-meta">
+                    <span class="counter-badge">التكرار: 10</span>
+                    <button class="action-btn" onclick="count(this, 10)">10</button>
+                </div>
+            </div>
+            <div class="card">
+                <div class="zekr-text">أَسْتَغْفِرُ اللَّهَ الْعَظِيمَ وَأَتُوبُ إِلَيْهِ</div>
+                <div class="card-meta">
+                    <span class="counter-badge">التكرار: 100</span>
+                    <button class="action-btn" onclick="count(this, 100)">100</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- فضل الدعاء والأعمال التي تصل للميت -->
+        <div id="benefits" class="section-content">
+            <div class="section-header">
+                <h2 class="section-title">الأعمال والعبادات الخيرية التي تصل إلى الميت</h2>
+                <span class="section-badge">ما ينفعه بعد الموت</span>
+            </div>
+            
+            <div class="card dua-card">
+                <span class="reference-title">الدعاء والاستغفار</span>
+                <div class="zekr-text">قال رسول الله ﷺ: «إنَّ اللهَ لَيرفَعُ الدَّرجةَ للعبدِ الصَّالحِ في الجنَّةِ، فيقولُ: يا ربِّ، أنَّى لي هذه؟ فيقولُ: باستغفارِ ولدِكَ لكَ».</div>
+            </div>
+
+            <div class="card dua-card">
+                <span class="reference-title">فضل الصدقة وسقيا الماء</span>
+                <div class="zekr-text">عن سعد بن عبادة رضي الله عنه: «أنَّ أُمَّهُ ماتت، فقال: يا رسولَ اللهِ! إنَّ أمي ماتت، أفأتصدقُ عنها؟ قال: نعم، قال: فأيُّ الصدقةِ أفضلُ؟ قال: سقْيُ الماءِ».</div>
+            </div>
+
+            <div class="card dua-card">
+                <span class="reference-title">الحج والعمرة وقضاء النذر</span>
+                <div class="zekr-text">دلت السنة النبوية المطهرة أن ثواب الحج والعمرة وقضاء الديون والوفاء بالنذر يصل كاملاً للميت إذا كان الحي قد حجّ عن نفسه أولاً.</div>
+            </div>
+            <div class="card dua-card">
+                <span class="reference-title">الصدقة الجارية</span>
+                <div class="zekr-text">قال ﷺ: «إذا مات الإنسان انقطع عنه عمله إلا من ثلاث: صدقة جارية، أو علم ينتفع به، أو ولد صالح يدعو له».</div>
+            </div>
+            <div class="card dua-card">
+                <span class="reference-title">الولد الصالح</span>
+                <div class="zekr-text">من أفضل ما يبقى للميت أن يترك خلفه ولداً صالحاً يدعو له ويستغفر له، وهذا من أعظم أسباب الرحمة والبقاء.</div>
+            </div>
+            <div class="card dua-card">
+                <span class="reference-title">دعاء الزيارة والرحمة</span>
+                <div class="zekr-text">الدعاء للميت عند الزيارة أو بعد الدعاء له من أفضل الأعمال التي يثاب عليها الحي ويصل ثوابها إلى الميت.</div>
+            </div>
+        </div>
+
+    </div>
+
+    <footer>
+        <p>تم إنتاج وتطوير هذا الموقع كـ صدقة جارية للأستاذ أحمد عطية، وغفر الله له ولوالديه ولجميع أموات المسلمين.</p>
+        <p style="margin-top: 8px; font-weight: 700; color: var(--primary);"> Eng. Asmaa Hosney Attya</p>
+    </footer>
+
+    <script>
+        function switchTab(tabId, event) {
+            document.querySelectorAll('.section-content').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+            
+            document.getElementById(tabId).classList.add('active');
+            event.currentTarget.classList.add('active');
+            
+            window.scrollTo({ top: 150, behavior: 'smooth' });
+        }
+
+        function count(button, max) {
+            let current = parseInt(button.innerText);
+            if (isNaN(current)) return;
+            
+            if (current > 1) {
+                button.innerText = current - 1;
+            } else {
+                button.innerText = "✓";
+                button.classList.add('done');
+                button.disabled = true;
+            }
+        }
+    </script>
+</body>
+</html>
